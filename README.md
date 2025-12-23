@@ -64,13 +64,15 @@ curl -X POST "http://localhost:5000/detect"
 }
 ## 🏗️ Architecture
 graph TD
-A[Webcam/Video Upload] --> B[Flask Backend]
-B --> C[OpenCV Face Detection]
-C --> D[Google Gemini Vision API]
-D --> E[AssemblyAI Audio Analysis]
-E --> F[MongoDB Storage]
-F --> G[WebSocket Stream]
-G --> H[React/Next.js Dashboard]
+    A[Webcam / Video Upload] --> B[Flask Backend]
+    B --> C[OpenCV Face Detection]
+    C --> D[Google Gemini Vision API (frame & metadata analysis)]
+    B --> E[AssemblyAI Audio Analysis]
+    D --> F[MongoDB Storage (analysis results)]
+    E --> F
+    F --> G[WebSocket Stream / REST API]
+    G --> H[React / Next.js Dashboard]
+
 
 ## 📈 Performance Benchmarks
 Throughput: 30fps @ 720p (AWS)
