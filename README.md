@@ -63,15 +63,14 @@ curl -X POST "http://localhost:5000/detect"
 }
 }
 ## 🏗️ Architecture
-graph TD
-    A[Webcam / Video Upload] --> B[Flask Backend]
-    B --> C[OpenCV Face Detection]
-    C --> D[Google Gemini Vision API (frame & metadata analysis)]
-    B --> E[AssemblyAI Audio Analysis]
-    D --> F[MongoDB Storage (analysis results)]
-    E --> F
-    F --> G[WebSocket Stream / REST API]
-    G --> H[React / Next.js Dashboard]
+
+- Client sends webcam frames or uploaded videos from the **React / Next.js** frontend.
+- Frames are sent to the **Flask** backend API.
+- Backend uses **OpenCV** to detect and crop faces from frames.
+- Cropped frames and metadata are sent to **Google Gemini API** for deepfake-related analysis.
+- Audio track (if present) is sent to **AssemblyAI** for synthetic voice detection.
+- Results and logs are stored in **MongoDB**.
+- Final detection scores and hints are streamed back to the frontend via **WebSockets / REST** and shown in the dashboard.
 
 
 ## 📈 Performance Benchmarks
